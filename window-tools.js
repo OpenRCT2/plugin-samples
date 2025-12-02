@@ -29,14 +29,14 @@ var main = function() {
         organiseWindows();
     });
 
-    // Register a new intent that calls our function. The player can invoke the intent via the UI or using
-    // a keyboard shortcut which the player can configure. Make sure your intent has a unique key that will
-    // not clash with any other plugin. Prefixing the key with your plugin name is encouraged.
-    context.registerIntent({
-        key: 'window-tools.organisewindows',
-        title: 'Organises all opened windows',
-        shortcut: 'CTRL+SHIFT+O',
-        action: organiseWindows
+    // Register a new keyboard shortcut that calls our function. The player can configure this
+    // shortcut using the options window. Make sure your shortcut has a unique id that will
+    // not clash with any other plugin. Prefixing the id with your plugin name is encouraged.
+    ui.registerShortcut({
+        id: 'window-tools.organisewindows',
+        text: 'Organises all opened windows',
+        bindings: ['CTRL+SHIFT+O'],
+        callback: organiseWindows
     });
 };
 
